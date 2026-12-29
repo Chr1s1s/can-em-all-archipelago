@@ -1,0 +1,14 @@
+dist/
+__pycache__/
+*.pyc
+*.dll
+*.pdb
+*.zip
+*.apworld
+*.cfg
+*.sav
+*.log
+.env*
+.vs/
+bin/
+obj/
