@@ -1,30 +1,36 @@
 # Can ’Em All × Archipelago
 
-[English installation guide](INSTALL.en.md) · [Downloads](https://github.com/Chr1s1s/can-em-all-archipelago/releases) · [Änderungen](CHANGELOG.md)
+[Deutsche Anleitung](README.de.md) · [Downloads](https://github.com/Chr1s1s/can-em-all-archipelago/releases) · [Join a room](#join-a-room) · [Host a multiworld](#host-a-multiworld) · [Troubleshooting](#troubleshooting)
 
-Jeder Kauf im Forschungsbaum schickt einen Check an deine [Archipelago](https://archipelago.gg/)-Gruppe. Kaufst du zum Beispiel den ersten Faustschaden, öffnest du die nächsten Knoten. Der Schaden steigt erst, wenn dein Slot das passende Item erhält. Ein **mintgrünes Häkchen** zeigt an, welche Effekte aktiv sind. Du kannst einen markierten Knoten trotzdem noch kaufen, wenn sein Check offen ist.
+Every purchase in the research tree sends a check to your [Archipelago](https://archipelago.gg/) group. For example, buying **Punch Damage 1** opens the next nodes in your tree. Your punches get stronger when you receive **Progressive Punch Damage**, which could come from another player’s game.
 
-**251 Checks · 67 Itemtypen · 5 Preissphären · Windows x64 · Alpha**
+A **mint-green check mark** means the effect is active. If you receive the item before buying the node, you can still buy it to send the check and open the next branch.
 
-| Was möchtest du tun? | Was brauchst du? |
+**251 checks · 67 item types · 5 price tiers · Windows x64 · Alpha**
+
+| What do you want to do? | What do you need? |
 | --- | --- |
-| Einer bestehenden Runde beitreten | [CanEmAllAP.dll](https://github.com/Chr1s1s/can-em-all-archipelago/releases/download/mod-v0.1.4/CanEmAllAP.dll) und BepInEx |
-| Einen Slot für die nächste Runde anmelden | [CanEmAll.yaml](https://github.com/Chr1s1s/can-em-all-archipelago/releases/download/apworld-v0.2.0/CanEmAll.yaml) mit deinem Spielernamen |
-| Eine Multiworld generieren | [canemall.apworld](https://github.com/Chr1s1s/can-em-all-archipelago/releases/download/apworld-v0.2.0/canemall.apworld) und die YAML-Dateien aller Spieler |
+| Join an existing room | [CanEmAllAP.dll](https://github.com/Chr1s1s/can-em-all-archipelago/releases/download/mod-v0.1.4/CanEmAllAP.dll) and BepInEx |
+| Register a slot for a new game | [CanEmAll.yaml](https://github.com/Chr1s1s/can-em-all-archipelago/releases/download/apworld-v0.2.0/CanEmAll.yaml) with your player name |
+| Generate a multiworld | [canemall.apworld](https://github.com/Chr1s1s/can-em-all-archipelago/releases/download/apworld-v0.2.0/canemall.apworld) and the YAML files for all players |
 
-Die Mod und die APWorld haben eigene Versionsnummern. Getestet mit der Windows-Steam-Version von [Can ’Em All](https://store.steampowered.com/app/5133900/Can_Em_All/) (Build 26762380), BepInEx 6 IL2CPP Build 794 und Archipelago 0.6.7 sowie 0.6.8. Dieses unabhängige Community-Projekt enthält keine Spieldateien.
+The game mod and APWorld have separate version numbers. This unofficial community project includes no game files. We tested the Windows Steam version of [Can ’Em All](https://store.steampowered.com/app/5133900/Can_Em_All/) (build 26762380) with BepInEx 6 IL2CPP build 794 and Archipelago 0.6.7 and 0.6.8.
 
-## Als Spieler beitreten
+## Join a room
 
-### 1. Spiel sichern und BepInEx installieren
+### 1. Back up your save and install BepInEx
 
-Schließe das Spiel. Sichere vor dem ersten Test den Ordner `%USERPROFILE%\AppData\LocalLow\LuisDev\Can 'Em All`. Öffne in Steam mit Rechtsklick auf das Spiel **Verwalten → Lokale Dateien durchsuchen**.
+Close the game. Press **Win + R**, paste the path below and press Enter. Copy the contents to a safe place before installing the mod.
 
-Lade [BepInEx Unity IL2CPP für Windows x64, Build 794](https://builds.bepinex.dev/projects/bepinex_be/794/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.794%2B54792c7.zip) herunter. Entpacke den Inhalt direkt neben die Spiel-EXE. Bei einer vorhandenen kompatiblen Installation kannst du diesen Schritt überspringen.
+~~~text
+%USERPROFILE%\AppData\LocalLow\LuisDev\Can 'Em All
+~~~
 
-### 2. Mod einsetzen
+In your Steam library, right-click the game and choose **Manage → Browse local files**. Download [BepInEx Unity IL2CPP for Windows x64, build 794](https://builds.bepinex.dev/projects/bepinex_be/794/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.794%2B54792c7.zip). Extract the contents of the ZIP directly into the folder containing the game executable. Skip this step if you already have a compatible installation.
 
-Kopiere **CanEmAllAP.dll** nach **BepInEx/plugins**. Lege den Ordner bei Bedarf an. So sollte das Spielverzeichnis aussehen.
+### 2. Install the mod
+
+Copy **CanEmAllAP.dll** into **BepInEx/plugins**. Create the plugins folder if needed. Check that your game folder looks like this.
 
 ~~~text
 Can 'Em All/
@@ -37,11 +43,11 @@ Can 'Em All/
         └── CanEmAllAP.dll
 ~~~
 
-Starte das Spiel einmal über Steam und schließe es im Hauptmenü. Beim ersten Start erzeugt BepInEx die Schnittstellen zum Spiel. Das kann einige Minuten dauern. Die Mod ist anfangs ausgeschaltet.
+Launch the game through Steam. BepInEx generates the files it needs on the first launch, which can take a few minutes. Close the game when you reach the main menu. The mod starts disabled.
 
-### 3. Server und Slot eintragen
+### 3. Enter your server and slot
 
-Öffne **BepInEx/config/local.canemall.archipelago.cfg** im Texteditor. Übernimm den Port von deiner Raumseite und den exakten Slotnamen aus der YAML-Datei. Hier ist ein Beispiel mit einem fiktiven Port.
+Open **BepInEx/config/local.canemall.archipelago.cfg** in a text editor. Replace the sample port with the port shown on your room page. Set **Slot** to the exact player name in your YAML file.
 
 ~~~ini
 [Session]
@@ -51,48 +57,54 @@ Slot = Dosenfabrik
 Password =
 ~~~
 
-- Auf Archipelago.gg verwendest du **wss://** und den aktuellen Port des Raums. Für einen lokalen Server geht beispielsweise **ws://127.0.0.1:38281**.
-- Ohne Raumpasswort bleibt **Password** leer. Die Datei enthält ein eingetragenes Passwort im Klartext. Teile sie nicht öffentlich.
-- Den Seed erkennt die Mod automatisch. Ein zusätzlicher Text Client ist optional.
+- For Archipelago.gg, use **wss://** with the room’s current port. For a local server using the default port, enter **ws://127.0.0.1:38281**.
+- Leave **Password** blank unless the host set a room password. The file stores it in plain text, so keep your configuration private.
+- The mod detects the seed automatically. You can use the Archipelago Text Client to follow the chat and item feed, but the mod connects on its own.
 
-### 4. Spielen und speichern
+### 4. Start playing
 
-Starte das Spiel neu. In **BepInEx/LogOutput.log** bestätigt **AP connected** die Anmeldung. Warte vor dem Start einer Partie auf die Verbindung. Wähle bei einem bestehenden Spielstand **Fortsetzen**. Öffne den Forschungsbaum einmal, damit die Mod alle Knoten registriert.
+Save the file and restart the game. Wait for **AP connected** in **BepInEx/LogOutput.log** before starting a game. Choose **Continue** to resume an existing save. Open the research tree once so the mod can register all the nodes.
 
-Spielstände liegen getrennt nach Seed und Slot unter **BepInEx/CanEmAllAP/**. Sichere diesen Ordner vor Updates. Um wieder ohne Archipelago zu spielen, schließe das Spiel und setze **Enabled = false**. Für ein Mod-Update genügt es, die DLL bei geschlossenem Spiel zu ersetzen.
+**Your goal is to buy the Master Key for $666,666,666.** It is available from the start. You can finish without completing the research tree. The purchase reports your victory to Archipelago. Depending on the server settings, this may release the remaining items to other players.
 
-**Spielziel** ist der Kauf des Master Keys für 666.666.666 $. Er ist von Anfang an verfügbar. Der Kauf meldet den Sieg an Archipelago und kann je nach Servereinstellungen die restlichen Items freigeben.
+### Saves, updates and returning to vanilla
 
-## Als Host eine Multiworld erstellen
+The mod keeps saves separate by seed and slot under **BepInEx/CanEmAllAP/**. Back up that folder before updating. Close the game and replace only **CanEmAllAP.dll** to update the mod. To play without Archipelago, close the game and set **Enabled = false**.
 
-1. Kopiere **canemall.apworld** ungeöffnet in **custom_worlds** deiner Archipelago-Installation. Starte den Launcher neu.
-2. Jeder Spieler bearbeitet **name** in seiner YAML-Datei. Jeder Slot braucht einen eindeutigen Namen. Sammle alle YAML-Dateien im Ordner **Players**.
-3. Generiere die Welt mit dem Archipelago Generator und dem Standardalgorithmus **balanced**.
-4. Lade die erzeugte **AP_…zip** auf [Host Game](https://archipelago.gg/uploads) hoch und erstelle einen Raum. Gib Host, Port und Slotnamen an die Spieler weiter.
+## Host a multiworld
 
-Eine neue APWorld ändert nur neu generierte Runden. Laufende Seeds behalten ihre Verteilung.
+1. Place **canemall.apworld** in the **custom_worlds** folder of your Archipelago installation. Leave the file intact and restart the launcher.
+2. Ask each Can ’Em All player to edit **name** in **CanEmAll.yaml** and send you the file. Each slot needs a unique name. Give each file a distinct filename and collect all players’ YAML files in **Players**.
+3. Generate the multiworld locally with the Archipelago Generator using the default **balanced** algorithm.
+4. Upload the generated **AP_…zip** to [Host Game](https://archipelago.gg/uploads) and create a room. Share the server address, port and slot names with your players.
 
-### Preissphären
+Updating the APWorld affects newly generated games only. Existing seeds keep their item placements.
 
-| Sphäre | Forschungskosten in $ | Checks |
+### Research prices and spheres
+
+The generator groups research checks by their in-game price. A sphere describes when checks become reachable in the generator’s logic. Players may reach them in a different order during a game.
+
+| Sphere | Research cost | Checks |
 | --- | ---: | ---: |
-| 1 | 1 bis 999 | 57 |
-| 2 | 1.000 bis 49.999 | 56 |
-| 3 | 50.000 bis 999.999 | 58 |
-| 4 | 1.000.000 bis 9.999.999 | 40 |
-| 5 | ab 10.000.000 | 40 |
+| 1 | $1–$999 | 57 |
+| 2 | $1,000–$49,999 | 56 |
+| 3 | $50,000–$999,999 | 58 |
+| 4 | $1,000,000–$9,999,999 | 40 |
+| 5 | $10,000,000 and above | 40 |
 
-Bat, Pistol, Ak 47 und Shotgun markieren die Übergänge für den Generator. Lass sie aus Startinventar und Plando heraus. Der Flammenwerfer liegt frühestens in der fünften logischen Sphäre. Die tatsächliche Reihenfolge hängt vom Spielverlauf ab. Progressive Items schalten die nächste Stufe ihrer Reihe frei. Die 21 permanenten Upgrades bleiben lokal.
+The generator uses **Bat**, **Pistol**, **Ak 47** and **Shotgun** to mark the transitions between tiers. Leave them out of starting inventory and planned placements (plando). The Flame Thrower can appear in logical sphere five or later, even when another player holds the check.
 
-## Wenn etwas nicht klappt
+Each progressive item unlocks the next level in its series. All 21 permanent upgrades stay local.
 
-| Symptom | Prüfen |
+## Troubleshooting
+
+| Symptom | What to check |
 | --- | --- |
-| Keine Konfigurationsdatei | Liegt winhttp.dll neben der EXE und die Mod in BepInEx/plugins? Ist es der IL2CPP-x64-Loader? |
-| Keine Verbindung | Ist der Raum aktiv? Stimmen Port, Protokoll, Slotname und Passwort? Prüfe die letzten AP-Meldungen in LogOutput.log. |
-| Forschung gekauft, Effekt fehlt | Der Kauf sendet den Check. Das Häkchen erscheint nach Empfang und Aktivierung des Items. |
-| Fortsetzen fehlt | Prüfe zuerst Anmeldung, Seed und Slot. Beginne keine neue Partie, wenn du deinen alten Stand erwartest. |
+| The configuration file is missing | Check that winhttp.dll is beside the game executable and CanEmAllAP.dll is in BepInEx/plugins. Use the IL2CPP x64 loader. |
+| The mod cannot connect | Confirm the room is active. Check the protocol, port, slot name and password. Read the latest AP messages in LogOutput.log. |
+| I bought a node but the effect is missing | Buying the node sends the check. The mint check mark appears when the mod receives and activates the matching item. |
+| Continue is missing | Verify your connection, seed and slot before starting a new game. If you expected a previous save, check BepInEx/CanEmAllAP/ first. |
 
-Für [Fehlerberichte](https://github.com/Chr1s1s/can-em-all-archipelago/issues) bitte Spiel-Build, Mod-Version, APWorld-Version und die letzten relevanten Logzeilen angeben. Entferne persönliche Pfade, Zugangsdaten und private Raumadressen. Fabrikverkäufe und das Verhalten aller einzelnen Fähigkeiten sind noch nicht vollständig getestet.
+When [reporting a bug](https://github.com/Chr1s1s/can-em-all-archipelago/issues), include your game build, mod version, APWorld version and the relevant log lines. Remove personal file paths, credentials and private room addresses. Factory sales and individual skill effects still need broader testing.
 
-[Entwicklung und Tests](DEVELOPMENT.md)
+[Development and tests](DEVELOPMENT.md) · [Changelog in German](CHANGELOG.md)
